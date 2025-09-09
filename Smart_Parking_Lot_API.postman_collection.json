@@ -1,0 +1,426 @@
+{
+  "info": {
+    "name": "Smart Parking Lot API",
+    "description": "Complete API collection for testing the Smart Parking Lot backend system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "apiUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "System Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Parking Operations",
+      "item": [
+        {
+          "name": "Get Parking Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{apiUrl}}/parking/status",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "status"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Park Car",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"licensePlate\": \"ABC123\",\n    \"vehicleType\": \"CAR\"\n}"
+            },
+            "url": {
+              "raw": "{{apiUrl}}/parking/entry",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "entry"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Park Motorcycle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"licensePlate\": \"BIKE001\",\n    \"vehicleType\": \"MOTORCYCLE\"\n}"
+            },
+            "url": {
+              "raw": "{{apiUrl}}/parking/entry",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "entry"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Park Bus",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"licensePlate\": \"BUS789\",\n    \"vehicleType\": \"BUS\"\n}"
+            },
+            "url": {
+              "raw": "{{apiUrl}}/parking/entry",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "entry"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vehicle Exit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"licensePlate\": \"ABC123\"\n}"
+            },
+            "url": {
+              "raw": "{{apiUrl}}/parking/exit",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "exit"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Available Car Spots",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{apiUrl}}/parking/available-spots/CAR",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "available-spots", "CAR"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Available Motorcycle Spots",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{apiUrl}}/parking/available-spots/MOTORCYCLE",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "available-spots", "MOTORCYCLE"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Available Bus Spots",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{apiUrl}}/parking/available-spots/BUS",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "available-spots", "BUS"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Parking History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{apiUrl}}/parking/history?limit=10",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "history"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Vehicle Management",
+      "item": [
+        {
+          "name": "Get Vehicle Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{apiUrl}}/vehicle/ABC123",
+              "host": ["{{apiUrl}}"],
+              "path": ["vehicle", "ABC123"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Vehicle History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{apiUrl}}/vehicle/ABC123/history?limit=5",
+              "host": ["{{apiUrl}}"],
+              "path": ["vehicle", "ABC123", "history"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Testing",
+      "item": [
+        {
+          "name": "Invalid Vehicle Type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"licensePlate\": \"ERROR123\",\n    \"vehicleType\": \"TRUCK\"\n}"
+            },
+            "url": {
+              "raw": "{{apiUrl}}/parking/entry",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "entry"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Duplicate Parking Attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"licensePlate\": \"ABC123\",\n    \"vehicleType\": \"CAR\"\n}"
+            },
+            "url": {
+              "raw": "{{apiUrl}}/parking/entry",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "entry"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Exit Non-existent Vehicle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"licensePlate\": \"NOTFOUND\"\n}"
+            },
+            "url": {
+              "raw": "{{apiUrl}}/parking/exit",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "exit"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid License Plate Format",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"licensePlate\": \"abc@123!\",\n    \"vehicleType\": \"CAR\"\n}"
+            },
+            "url": {
+              "raw": "{{apiUrl}}/parking/entry",
+              "host": ["{{apiUrl}}"],
+              "path": ["parking", "entry"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Load Testing",
+      "item": [
+        {
+          "name": "Multiple Car Entries",
+          "item": [
+            {
+              "name": "Park Car 1",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"licensePlate\": \"TEST001\",\n    \"vehicleType\": \"CAR\"\n}"
+                },
+                "url": {
+                  "raw": "{{apiUrl}}/parking/entry",
+                  "host": ["{{apiUrl}}"],
+                  "path": ["parking", "entry"]
+                }
+              }
+            },
+            {
+              "name": "Park Car 2",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"licensePlate\": \"TEST002\",\n    \"vehicleType\": \"CAR\"\n}"
+                },
+                "url": {
+                  "raw": "{{apiUrl}}/parking/entry",
+                  "host": ["{{apiUrl}}"],
+                  "path": ["parking", "entry"]
+                }
+              }
+            },
+            {
+              "name": "Park Car 3",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"licensePlate\": \"TEST003\",\n    \"vehicleType\": \"CAR\"\n}"
+                },
+                "url": {
+                  "raw": "{{apiUrl}}/parking/entry",
+                  "host": ["{{apiUrl}}"],
+                  "path": ["parking", "entry"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
